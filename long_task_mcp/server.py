@@ -2,14 +2,18 @@
 
 import argparse
 import json
+from importlib.metadata import version
 from typing import Optional
 
 from fastmcp import FastMCP
 
-from .config_loader import ConfigLoader, ensure_config_exists, CONFIG_DIR, get_default_settings_path, get_default_tasks_path
+from .config_loader import ConfigLoader, ensure_config_exists
 from .models import Settings, TaskTemplate
 from .task_manager import TaskManager
 from .task_runner import TaskRunner
+
+# Get version from package metadata
+__version__ = version("long-task-mcp")
 
 
 # Global variables
@@ -53,6 +57,7 @@ def initialize(
 # Create FastMCP instance
 mcp = FastMCP(
     "long-task-mcp",
+    version=__version__,
     instructions="""
     Long-running task execution MCP server.
 
@@ -418,19 +423,19 @@ def main():
     """Main entry point"""
     parser = argparse.ArgumentParser(description="Long-Task MCP Server")
     parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    parser.add_argument(
         "--settings",
         default=None,
-        help="Path to settings.json (default: ~/.config/long-task-mcp/settings.json)",
+        help="Path to settings.toml (default: ~/.config/long-task-mcp/settings.toml)",
     )
     parser.add_argument(
         "--tasks",
         default=None,
-        help="Path to tasks.json (default: ~/.config/long-task-mcp/tasks.json)",
-    )
-    parser.add_argument(
-        "--show-config-path",
-        action="store_true",
-        help="Show configuration path and exit",
+        help="Path to tasks.toml (default: ~/.config/long-task-mcp/tasks.toml)",
     )
     parser.add_argument(
         "--transport",
@@ -451,13 +456,6 @@ def main():
     )
 
     args = parser.parse_args()
-
-    # Show config path and exit
-    if args.show_config_path:
-        print(f"Config directory: {CONFIG_DIR}")
-        print(f"Settings file: {get_default_settings_path()}")
-        print(f"Tasks file: {get_default_tasks_path()}")
-        return
 
     # Initialize
     initialize(settings_path=args.settings, tasks_path=args.tasks)

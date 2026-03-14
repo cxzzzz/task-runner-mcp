@@ -15,9 +15,6 @@ pip install -e .
 ## Quick Start
 
 ```bash
-# Show config paths
-long-task-mcp --show-config-path
-
 # stdio mode (default)
 long-task-mcp
 
@@ -25,7 +22,7 @@ long-task-mcp
 long-task-mcp --transport sse --port 3000
 
 # Custom config files
-long-task-mcp --settings /path/to/settings.json --tasks /path/to/tasks.json
+long-task-mcp --settings /path/to/settings.toml --tasks /path/to/tasks.toml
 ```
 
 ## Configuration
@@ -34,61 +31,53 @@ Configuration files are stored in `~/.config/long-task-mcp/`:
 
 | File | Description |
 |------|-------------|
-| `settings.json` | Server settings |
-| `tasks.json` | Task templates |
+| `settings.toml` | Server settings |
+| `tasks.toml` | Task templates |
 
 Default config files are auto-created on first run.
 
-### settings.json
+### settings.toml
 
-```json
-{
-  "server": {
-    "transport": "stdio",
-    "host": "localhost",
-    "port": 3000
-  },
-  "limits": {
-    "concurrent_tasks": 5,
-    "max_task_timeout": 86400,
-    "max_sleep_seconds": 3600
-  },
-  "paths": {
-    "log_dir": "./logs"
-  },
-  "security": {
-    "allow_template_modification": false
-  }
-}
+```toml
+[server]
+transport = "stdio"
+host = "localhost"
+port = 3000
+
+[limits]
+concurrent_tasks = 5
+max_task_timeout = 86400
+max_sleep_seconds = 3600
+
+[paths]
+log_dir = "~/.local/share/long-task-mcp/logs"
+
+[security]
+allow_template_modification = false
 ```
 
 - `allow_template_modification`: Whether to allow AI to dynamically register/delete templates (default: `false`)
 
-### tasks.json
+### tasks.toml
 
 Defines executable task templates:
 
-```json
-{
-  "tasks": {
-    "build": {
-      "description": "Build the project",
-      "command": "npm run build",
-      "timeout": 300
-    },
-    "test": {
-      "description": "Run tests",
-      "command": "npm test -- {{file}}",
-      "timeout": 600
-    },
-    "deploy": {
-      "description": "Deploy",
-      "command": "DEPLOY_ENV={{env}} deploy.sh",
-      "timeout": 1800,
-      "success_message": "Deployed to {{env}}"
-    }
-  }
-}
+```toml
+[tasks.build]
+description = "Build the project"
+command = "npm run build"
+timeout = 300
+
+[tasks.test]
+description = "Run tests"
+command = "npm test -- {{file}}"
+timeout = 600
+
+[tasks.deploy]
+description = "Deploy"
+command = "DEPLOY_ENV={{env}} deploy.sh"
+timeout = 1800
+success_message = "Deployed to {{env}}"
 ```
 
 Parameter placeholder: `{{param}}`, extracted automatically from command.
@@ -154,7 +143,7 @@ Parameter placeholder: `{{param}}`, extracted automatically from command.
 
 ## Logs
 
-Task logs are stored in `logs/{task_id}.log`:
+Task logs are stored in `~/.local/share/long-task-mcp/logs/{task_id}.log`:
 
 ```
 [2024-03-13 10:00:01.123] [STDOUT] Build started...

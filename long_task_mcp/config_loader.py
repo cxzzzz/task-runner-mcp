@@ -1,9 +1,10 @@
 # config_loader.py - Configuration loader
 
-import json
-import os
 from pathlib import Path
 from typing import Optional
+
+import tomli
+import tomli_w
 
 from .models import Settings, TaskTemplate
 
@@ -15,13 +16,13 @@ LOG_DIR = DATA_DIR / "logs"
 
 
 def get_default_settings_path() -> Path:
-    """Get default settings.json path"""
-    return CONFIG_DIR / "settings.json"
+    """Get default settings.toml path"""
+    return CONFIG_DIR / "settings.toml"
 
 
 def get_default_tasks_path() -> Path:
-    """Get default tasks.json path"""
-    return CONFIG_DIR / "tasks.json"
+    """Get default tasks.toml path"""
+    return CONFIG_DIR / "tasks.toml"
 
 
 def ensure_config_exists() -> None:
@@ -50,12 +51,12 @@ def ensure_config_exists() -> None:
                 "allow_template_modification": False,
             },
         }
-        settings_file.write_text(json.dumps(default_settings, indent=2))
+        settings_file.write_text(tomli_w.dumps(default_settings))
 
     tasks_file = get_default_tasks_path()
     if not tasks_file.exists():
         default_tasks = {"tasks": {}}
-        tasks_file.write_text(json.dumps(default_tasks, indent=2))
+        tasks_file.write_text(tomli_w.dumps(default_tasks))
 
 
 class ConfigLoader:
@@ -70,8 +71,8 @@ class ConfigLoader:
         Initialize configuration loader.
 
         Args:
-            settings_path: Path to settings.json (default: ~/.config/long-task-mcp/settings.json)
-            tasks_path: Path to tasks.json (default: ~/.config/long-task-mcp/tasks.json)
+            settings_path: Path to settings.toml (default: ~/.config/long-task-mcp/settings.toml)
+            tasks_path: Path to tasks.toml (default: ~/.config/long-task-mcp/tasks.toml)
         """
         self.settings_path = settings_path or str(get_default_settings_path())
         self.tasks_path = tasks_path or str(get_default_tasks_path())
@@ -81,9 +82,9 @@ class ConfigLoader:
 
     def load_settings(self) -> Settings:
         """Load global settings"""
-        if os.path.exists(self.settings_path):
-            with open(self.settings_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+        if Path(self.settings_path).exists():
+            with open(self.settings_path, "rb") as f:
+                data = tomli.load(f)
             self._settings = Settings.from_dict(data)
         else:
             self._settings = Settings()
@@ -92,9 +93,9 @@ class ConfigLoader:
 
     def load_tasks(self) -> dict[str, TaskTemplate]:
         """Load task templates"""
-        if os.path.exists(self.tasks_path):
-            with open(self.tasks_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+        if Path(self.tasks_path).exists():
+            with open(self.tasks_path, "rb") as f:
+                data = tomli.load(f)
 
             tasks_data = data.get("tasks", {})
             for name, task_data in tasks_data.items():
@@ -148,12 +149,12 @@ class ConfigLoader:
             if not template.is_dynamic:
                 tasks_data[name] = template.to_dict()
 
-        with open(self.tasks_path, "w", encoding="utf-8") as f:
-            json.dump({"tasks": tasks_data}, f, indent=2, ensure_ascii=False)
+        with open(self.tasks_path, "wb") as f:
+            tomli_w.dump({"tasks": tasks_data}, f)
 
     def save_settings(self) -> None:
         """Save settings to file"""
         Path(self.settings_path).parent.mkdir(parents=True, exist_ok=True)
 
-        with open(self.settings_path, "w", encoding="utf-8") as f:
-            json.dump(self._settings.to_dict(), f, indent=2, ensure_ascii=False)
+        with open(self.settings_path, "wb") as f:
+            tomli_w.dump(self._settings.to_dict(), f)

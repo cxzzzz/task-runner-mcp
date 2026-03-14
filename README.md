@@ -1,12 +1,12 @@
-# Long-Task-MCP
+# Task-Runner-MCP
 
-An MCP server for executing long-running tasks asynchronously.
+An MCP server for running predefined task templates asynchronously.
 
 ## Installation
 
 ```bash
 # Install from PyPI (when published)
-pip install long-task-mcp
+pip install task-runner-mcp
 
 # Or install from source
 pip install -e .
@@ -16,18 +16,18 @@ pip install -e .
 
 ```bash
 # stdio mode (default)
-long-task-mcp
+task-runner-mcp
 
 # SSE mode
-long-task-mcp --transport sse --port 3000
+task-runner-mcp --transport sse --port 3000
 
 # Custom config files
-long-task-mcp --settings /path/to/settings.toml --tasks /path/to/tasks.toml
+task-runner-mcp --settings /path/to/settings.toml --tasks /path/to/tasks.toml
 ```
 
 ## Configuration
 
-Configuration files are stored in `~/.config/long-task-mcp/`:
+Configuration files are stored in `~/.config/task-runner-mcp/`:
 
 | File | Description |
 |------|-------------|
@@ -50,7 +50,7 @@ max_task_timeout = 86400
 max_sleep_seconds = 3600
 
 [paths]
-log_dir = "~/.local/share/long-task-mcp/logs"
+log_dir = "~/.local/share/task-runner-mcp/logs"
 
 [security]
 allow_template_modification = false
@@ -143,7 +143,7 @@ Parameter placeholder: `{{param}}`, extracted automatically from command.
 
 ## Logs
 
-Task logs are stored in `~/.local/share/long-task-mcp/logs/{task_id}.log`:
+Task logs are stored in `~/.local/share/task-runner-mcp/logs/{task_id}.log`:
 
 ```
 [2024-03-13 10:00:01.123] [STDOUT] Build started...

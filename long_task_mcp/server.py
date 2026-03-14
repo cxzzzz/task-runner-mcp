@@ -13,7 +13,7 @@ from .task_manager import TaskManager
 from .task_runner import TaskRunner
 
 # Get version from package metadata
-__version__ = version("long-task-mcp")
+__version__ = version("task-runner-mcp")
 
 
 # Global variables
@@ -56,12 +56,12 @@ def initialize(
 
 # Create FastMCP instance
 mcp = FastMCP(
-    "long-task-mcp",
+    "task-runner-mcp",
     version=__version__,
     instructions="""
-    Long-running task execution MCP server.
+    Task Runner MCP Server - execute predefined task templates asynchronously.
 
-    Execute predefined task templates with async support and status queries.
+    Submit tasks, check status, and wait for completion.
     Read task://templates for available tasks.
     """,
 )
@@ -421,7 +421,7 @@ async def wait_all_tasks(
 
 def main():
     """Main entry point"""
-    parser = argparse.ArgumentParser(description="Long-Task MCP Server")
+    parser = argparse.ArgumentParser(description="Task Runner MCP Server")
     parser.add_argument(
         "--version",
         action="version",
@@ -430,12 +430,12 @@ def main():
     parser.add_argument(
         "--settings",
         default=None,
-        help="Path to settings.toml (default: ~/.config/long-task-mcp/settings.toml)",
+        help="Path to settings.toml (default: ~/.config/task-runner-mcp/settings.toml)",
     )
     parser.add_argument(
         "--tasks",
         default=None,
-        help="Path to tasks.toml (default: ~/.config/long-task-mcp/tasks.toml)",
+        help="Path to tasks.toml (default: ~/.config/task-runner-mcp/tasks.toml)",
     )
     parser.add_argument(
         "--transport",
@@ -470,7 +470,7 @@ def main():
 
     # Run
     if transport == "sse":
-        print(f"Starting Long-Task MCP Server on {host}:{port}")
+        print(f"Starting Task Runner MCP Server on {host}:{port}")
         mcp.run(transport="sse", host=host, port=port)
     else:
         mcp.run()

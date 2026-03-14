@@ -10,8 +10,8 @@ from .models import Settings, TaskTemplate
 
 
 # Fixed Linux paths
-CONFIG_DIR = Path.home() / ".config" / "long-task-mcp"
-DATA_DIR = Path.home() / ".local" / "share" / "long-task-mcp"
+CONFIG_DIR = Path.home() / ".config" / "task-runner-mcp"
+DATA_DIR = Path.home() / ".local" / "share" / "task-runner-mcp"
 LOG_DIR = DATA_DIR / "logs"
 
 
@@ -71,8 +71,8 @@ class ConfigLoader:
         Initialize configuration loader.
 
         Args:
-            settings_path: Path to settings.toml (default: ~/.config/long-task-mcp/settings.toml)
-            tasks_path: Path to tasks.toml (default: ~/.config/long-task-mcp/tasks.toml)
+            settings_path: Path to settings.toml (default: ~/.config/task-runner-mcp/settings.toml)
+            tasks_path: Path to tasks.toml (default: ~/.config/task-runner-mcp/tasks.toml)
         """
         self.settings_path = settings_path or str(get_default_settings_path())
         self.tasks_path = tasks_path or str(get_default_tasks_path())

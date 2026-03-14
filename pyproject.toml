@@ -1,7 +1,7 @@
 [project]
-name = "long-task-mcp"
+name = "task-runner-mcp"
 version = "0.1.0"
-description = "MCP server for executing long-running tasks asynchronously"
+description = "MCP server for running predefined task templates asynchronously"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-long-task-mcp = "long_task_mcp.server:main"
+task-runner-mcp = "long_task_mcp.server:main"
 
 [build-system]
 requires = ["hatchling"]
